@@ -1,65 +1,94 @@
-import Image from "next/image";
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
+import { formatPrice } from "@/lib/format";
+import { addToCart } from "@/lib/actions";
+import { SubmitButton } from "@/components/SubmitButton";
+import type { ProductModel as Product } from "@/generated/prisma/models";
+import { MilkGlass } from "@/components/MilkGlass";
 
-export default function Home() {
+export default async function Home() {
+  const [products, session] = await Promise.all([
+    prisma.product.findMany({ where: { active: true }, orderBy: { name: "asc" } }),
+    auth(),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="mx-auto max-w-5xl px-6 py-12">
+      <section className="mb-12 text-center sm:text-left animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)]">
+        <span className="inline-block text-xs font-medium uppercase tracking-wider text-sky-700 bg-sky-100 dark:text-sky-300 dark:bg-sky-900/40 px-3 py-1 rounded-full mb-4">
+          Fresh · Daily · Delivered
+        </span>
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight bg-gradient-to-b from-zinc-900 dark:from-zinc-100 to-zinc-600 dark:to-zinc-400 bg-clip-text text-transparent">
+          Fresh milk, delivered<br className="hidden sm:block" /> every morning.
+        </h1>
+        <p className="mt-4 text-zinc-600 dark:text-zinc-400 text-lg max-w-xl">
+          Subscribe to daily delivery. Skip any day you don&apos;t need it — no
+          calls, no hassle.
+        </p>
+      </section>
+
+      {products.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-12 text-center text-zinc-500 bg-white/50 dark:bg-zinc-900/40">
+          No products yet.{" "}
+          {session?.user && (
+            <Link href="/admin" className="underline text-sky-700 dark:text-sky-400">
+              Add some in admin
+            </Link>
+          )}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      ) : (
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {products.map((p: Product, i: number) => (
+            <li
+              key={p.id}
+              style={{ animationDelay: `${i * 60}ms` }}
+              className="group rounded-2xl bg-white/80 dark:bg-zinc-900/70 backdrop-blur border border-zinc-200/70 dark:border-zinc-800/70 p-5 flex flex-col hover:-translate-y-1 hover:shadow-xl hover:border-sky-200 dark:hover:border-sky-800 animate-[slide-up_0.55s_cubic-bezier(0.22,1,0.36,1)_both]"
+            >
+              <div className="mb-4">
+                <MilkGlass size="hero" />
+              </div>
+              <h3 className="font-semibold text-lg">{p.name}</h3>
+              <p className="text-sm text-zinc-500 mb-2">
+                {p.unitSize} {p.unit} pack
+              </p>
+              {p.description && (
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3 line-clamp-2">
+                  {p.description}
+                </p>
+              )}
+              <div className="mt-auto pt-3 flex items-center justify-between border-t border-zinc-100 dark:border-zinc-800">
+                <span className="text-xl font-semibold tracking-tight">
+                  {formatPrice(p.pricePerUnit)}
+                </span>
+                {session?.user ? (
+                  <div className="flex items-center gap-2">
+                    <form action={addToCart}>
+                      <input type="hidden" name="productId" value={p.id} />
+                      <SubmitButton pendingText="Adding…" className="px-3.5 py-1.5 text-sm">
+                        + Cart
+                      </SubmitButton>
+                    </form>
+                    <Link
+                      href={`/dashboard/subscribe/${p.id}`}
+                      className="rounded-full border border-zinc-300 dark:border-zinc-700 px-3.5 py-1.5 text-sm hover:border-sky-400 dark:hover:border-sky-500 hover:text-sky-700 dark:hover:text-sky-400 active:scale-[0.97]"
+                    >
+                      Subscribe →
+                    </Link>
+                  </div>
+                ) : (
+                  <Link
+                    href="/signin"
+                    className="rounded-full bg-zinc-900 text-white px-4 py-1.5 text-sm hover:bg-zinc-800 active:scale-[0.97]"
+                  >
+                    Sign in
+                  </Link>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
