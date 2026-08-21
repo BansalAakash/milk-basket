@@ -20,8 +20,11 @@ export function ThemeToggle() {
       (window.matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light");
-    setTheme(initial);
     applyTheme(initial);
+    const timer = setTimeout(() => {
+      setTheme(initial);
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   function toggle() {

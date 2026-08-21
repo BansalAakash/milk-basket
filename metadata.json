@@ -1,0 +1,6 @@
+{
+  "name": "Milk Delivery",
+  "description": "Daily fresh milk and dairy delivery subscription and store platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -4,6 +4,8 @@ import { prisma } from "./prisma";
 import { verifyPassword } from "./password";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "milk-delivery-secret-dev-ais-studio-12345",
+  trustHost: true,
   providers: [
     Credentials({
       credentials: { email: {}, password: {} },

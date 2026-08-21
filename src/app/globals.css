@@ -3,18 +3,18 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #fafaf9;
-  --foreground: #18181b;
+  --background: #f4f4f5;
+  --foreground: #3f3f46;
   --accent: #0ea5e9;
   --accent-soft: #e0f2fe;
   --gradient-top: rgba(14, 165, 233, 0.08);
 }
 
 .dark {
-  --background: #0a0a0b;
-  --foreground: #f4f4f5;
+  --background: #27272a;
+  --foreground: #e4e4e7;
   --accent: #38bdf8;
-  --accent-soft: #082f49;
+  --accent-soft: #1e293b;
   --gradient-top: rgba(56, 189, 248, 0.10);
 }
 

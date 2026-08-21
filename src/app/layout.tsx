@@ -31,8 +31,8 @@ export default async function RootLayout({
       <head>
         <ThemeScript />
       </head>
-      <body className="min-h-full flex flex-col text-zinc-900 dark:text-zinc-100">
-        <header className="sticky top-0 z-30 backdrop-blur-md bg-white/70 dark:bg-zinc-950/70 border-b border-zinc-200/70 dark:border-zinc-800/70">
+      <body className="min-h-full flex flex-col text-zinc-800 dark:text-zinc-200">
+        <header className="sticky top-0 z-30 backdrop-blur-md bg-zinc-100/80 dark:bg-zinc-800/80 border-b border-zinc-200/70 dark:border-zinc-700/70">
           <div className="mx-auto max-w-5xl px-6 py-3.5 flex items-center justify-between">
             <Link
               href="/"
@@ -44,7 +44,7 @@ export default async function RootLayout({
             <nav className="flex items-center gap-1 text-sm">
               <Link
                 href="/"
-                className="px-3 py-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="px-3 py-1.5 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-700"
               >
                 Shop
               </Link>
@@ -52,7 +52,7 @@ export default async function RootLayout({
                 <>
                   <Link
                     href="/cart"
-                    className="px-3 py-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-700 flex items-center gap-1.5"
                   >
                     Cart
                     {cartCount > 0 && (
@@ -63,7 +63,7 @@ export default async function RootLayout({
                   </Link>
                   <Link
                     href="/dashboard"
-                    className="px-3 py-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    className="px-3 py-1.5 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-700"
                   >
                     Dashboard
                   </Link>
@@ -76,14 +76,14 @@ export default async function RootLayout({
                     await signOut({ redirectTo: "/" });
                   }}
                 >
-                  <button className="px-3 py-1.5 rounded-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100">
+                  <button className="px-3 py-1.5 rounded-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-700 hover:text-zinc-800 dark:hover:text-zinc-200">
                     Sign out
                   </button>
                 </form>
               ) : (
                 <Link
                   href="/signin"
-                  className="ml-2 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-1.5 hover:bg-zinc-800 dark:hover:bg-white active:scale-[0.97]"
+                  className="ml-2 rounded-full bg-zinc-700 dark:bg-zinc-600 text-zinc-100 px-4 py-1.5 hover:bg-zinc-600 dark:hover:bg-zinc-500 active:scale-[0.97]"
                 >
                   Sign in
                 </Link>

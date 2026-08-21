@@ -19,7 +19,7 @@ export default async function Home() {
         <span className="inline-block text-xs font-medium uppercase tracking-wider text-sky-700 bg-sky-100 dark:text-sky-300 dark:bg-sky-900/40 px-3 py-1 rounded-full mb-4">
           Fresh · Daily · Delivered
         </span>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight bg-gradient-to-b from-zinc-900 dark:from-zinc-100 to-zinc-600 dark:to-zinc-400 bg-clip-text text-transparent">
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight bg-gradient-to-b from-zinc-700 dark:from-zinc-200 to-zinc-500 dark:to-zinc-400 bg-clip-text text-transparent">
           Fresh milk, delivered<br className="hidden sm:block" /> every morning.
         </h1>
         <p className="mt-4 text-zinc-600 dark:text-zinc-400 text-lg max-w-xl">
@@ -79,7 +79,7 @@ export default async function Home() {
                 ) : (
                   <Link
                     href="/signin"
-                    className="rounded-full bg-zinc-900 text-white px-4 py-1.5 text-sm hover:bg-zinc-800 active:scale-[0.97]"
+                    className="rounded-full bg-zinc-700 hover:bg-zinc-600 text-zinc-100 dark:bg-zinc-600 dark:hover:bg-zinc-500 px-4 py-1.5 text-sm active:scale-[0.97]"
                   >
                     Sign in
                   </Link>
