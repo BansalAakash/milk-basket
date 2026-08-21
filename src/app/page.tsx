@@ -16,23 +16,23 @@ export default async function Home() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-12">
       <section className="mb-12 text-center sm:text-left animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)]">
-        <span className="inline-block text-xs font-medium uppercase tracking-wider text-sky-700 bg-sky-100 dark:text-sky-300 dark:bg-sky-900/40 px-3 py-1 rounded-full mb-4">
+        <span className="inline-block text-xs font-medium uppercase tracking-wider text-sky-700 bg-sky-100 dark:text-purple-300 dark:bg-purple-950/60 dark:border dark:border-purple-800/40 px-3 py-1 rounded-full mb-4">
           Fresh · Daily · Delivered
         </span>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight bg-gradient-to-b from-zinc-700 dark:from-zinc-200 to-zinc-500 dark:to-zinc-400 bg-clip-text text-transparent">
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight bg-gradient-to-b from-zinc-700 dark:from-purple-100 to-zinc-500 dark:to-purple-300 bg-clip-text text-transparent">
           Fresh milk, delivered<br className="hidden sm:block" /> every morning.
         </h1>
-        <p className="mt-4 text-zinc-600 dark:text-zinc-400 text-lg max-w-xl">
+        <p className="mt-4 text-zinc-600 dark:text-purple-200/70 text-lg max-w-xl">
           Subscribe to daily delivery. Skip any day you don&apos;t need it — no
           calls, no hassle.
         </p>
       </section>
 
       {products.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-12 text-center text-zinc-500 bg-white/50 dark:bg-zinc-900/40">
+        <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-purple-900/50 p-12 text-center text-zinc-500 dark:text-purple-300/60 bg-white/50 dark:bg-[#181028]/40">
           No products yet.{" "}
           {session?.user && (
-            <Link href="/admin" className="underline text-sky-700 dark:text-sky-400">
+            <Link href="/admin" className="underline text-sky-700 dark:text-purple-400">
               Add some in admin
             </Link>
           )}
@@ -43,22 +43,22 @@ export default async function Home() {
             <li
               key={p.id}
               style={{ animationDelay: `${i * 60}ms` }}
-              className="group rounded-2xl bg-white/80 dark:bg-zinc-900/70 backdrop-blur border border-zinc-200/70 dark:border-zinc-800/70 p-5 flex flex-col hover:-translate-y-1 hover:shadow-xl hover:border-sky-200 dark:hover:border-sky-800 animate-[slide-up_0.55s_cubic-bezier(0.22,1,0.36,1)_both]"
+              className="group rounded-2xl bg-white/80 dark:bg-[#1a112c]/75 backdrop-blur border border-zinc-200/70 dark:border-purple-900/40 p-5 flex flex-col hover:-translate-y-1 hover:shadow-xl hover:border-sky-200 dark:hover:border-purple-600/70 dark:hover:shadow-purple-950/40 animate-[slide-up_0.55s_cubic-bezier(0.22,1,0.36,1)_both]"
             >
               <div className="mb-4">
                 <MilkGlass size="hero" />
               </div>
-              <h3 className="font-semibold text-lg">{p.name}</h3>
-              <p className="text-sm text-zinc-500 mb-2">
+              <h3 className="font-semibold text-lg dark:text-purple-100">{p.name}</h3>
+              <p className="text-sm text-zinc-500 dark:text-purple-300/60 mb-2">
                 {p.unitSize} {p.unit} pack
               </p>
               {p.description && (
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3 line-clamp-2">
+                <p className="text-sm text-zinc-600 dark:text-purple-200/70 mb-3 line-clamp-2">
                   {p.description}
                 </p>
               )}
-              <div className="mt-auto pt-3 flex items-center justify-between border-t border-zinc-100 dark:border-zinc-800">
-                <span className="text-xl font-semibold tracking-tight">
+              <div className="mt-auto pt-3 flex items-center justify-between border-t border-zinc-100 dark:border-purple-900/40">
+                <span className="text-xl font-semibold tracking-tight dark:text-purple-50">
                   {formatPrice(p.pricePerUnit)}
                 </span>
                 {session?.user ? (
@@ -71,7 +71,7 @@ export default async function Home() {
                     </form>
                     <Link
                       href={`/dashboard/subscribe/${p.id}`}
-                      className="rounded-full border border-zinc-300 dark:border-zinc-700 px-3.5 py-1.5 text-sm hover:border-sky-400 dark:hover:border-sky-500 hover:text-sky-700 dark:hover:text-sky-400 active:scale-[0.97]"
+                      className="rounded-full border border-zinc-300 dark:border-purple-800/70 dark:text-purple-200 px-3.5 py-1.5 text-sm hover:border-sky-400 dark:hover:border-purple-400 hover:text-sky-700 dark:hover:text-purple-300 dark:hover:bg-purple-900/30 active:scale-[0.97]"
                     >
                       Subscribe →
                     </Link>
@@ -79,7 +79,7 @@ export default async function Home() {
                 ) : (
                   <Link
                     href="/signin"
-                    className="rounded-full bg-zinc-700 hover:bg-zinc-600 text-zinc-100 dark:bg-zinc-600 dark:hover:bg-zinc-500 px-4 py-1.5 text-sm active:scale-[0.97]"
+                    className="rounded-full bg-zinc-700 hover:bg-zinc-600 text-zinc-100 dark:bg-purple-600 dark:hover:bg-purple-500 dark:text-purple-50 px-4 py-1.5 text-sm active:scale-[0.97]"
                   >
                     Sign in
                   </Link>

@@ -54,8 +54,8 @@ export function SkipCalendar({
             style={{ animationDelay: `${i * 12}ms` }}
             className={`group relative w-full rounded-xl border px-1 py-2.5 text-xs flex flex-col items-center animate-[slide-up_0.45s_cubic-bezier(0.22,1,0.36,1)_both] ${
               skipped
-                ? "bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-400 dark:text-zinc-500"
-                : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-sky-400 dark:hover:border-sky-500 hover:shadow-md hover:-translate-y-0.5"
+                ? "bg-zinc-100 dark:bg-purple-950/40 border-zinc-200 dark:border-purple-900/40 text-zinc-400 dark:text-purple-300/40"
+                : "bg-white dark:bg-[#1a112c] border-zinc-200 dark:border-purple-900/50 hover:border-sky-400 dark:hover:border-purple-400 hover:shadow-md hover:-translate-y-0.5"
             }`}
             title={skipped ? "Skipped — click to deliver" : "Click to skip"}
           >
@@ -67,7 +67,7 @@ export function SkipCalendar({
             </span>
             <span
               className={`absolute inset-x-2 bottom-1 h-0.5 rounded-full ${
-                skipped ? "bg-zinc-300 dark:bg-zinc-600" : "bg-sky-400 opacity-0 group-hover:opacity-100"
+                skipped ? "bg-zinc-300 dark:bg-purple-900/70" : "bg-sky-400 dark:bg-purple-400 opacity-0 group-hover:opacity-100"
               }`}
             />
           </button>

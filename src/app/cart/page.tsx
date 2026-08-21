@@ -38,16 +38,16 @@ export default async function CartPage({
   );
 
   const stepperButton =
-    "h-7 w-7 rounded-full border border-zinc-300 dark:border-zinc-700 flex items-center justify-center text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800";
+    "h-7 w-7 rounded-full border border-zinc-300 dark:border-purple-800/80 flex items-center justify-center text-sm hover:bg-zinc-100 dark:hover:bg-purple-900/50 dark:text-purple-100";
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-10 space-y-8">
-      <h1 className="text-3xl font-semibold tracking-tight animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)]">
+      <h1 className="text-3xl font-semibold tracking-tight animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)] dark:text-purple-100">
         Your cart
       </h1>
 
       {error === "address" && (
-        <p className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 px-4 py-3 text-sm animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)]">
+        <p className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/70 text-amber-800 dark:text-amber-300 px-4 py-3 text-sm animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)]">
           Add a delivery address first —{" "}
           <Link href="/dashboard" className="underline">
             set it on your dashboard
@@ -57,9 +57,9 @@ export default async function CartPage({
       )}
 
       {items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-12 text-center text-zinc-500 bg-white/50 dark:bg-zinc-900/40 animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)_both]">
+        <div className="rounded-2xl border border-dashed border-zinc-300 dark:border-purple-900/50 p-12 text-center text-zinc-500 dark:text-purple-300/60 bg-white/50 dark:bg-[#181028]/40 animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)_both]">
           Your cart is empty.{" "}
-          <Link href="/" className="underline text-sky-700 dark:text-sky-400">
+          <Link href="/" className="underline text-sky-700 dark:text-purple-400">
             Browse the shop
           </Link>
         </div>
@@ -70,13 +70,13 @@ export default async function CartPage({
               <li
                 key={item.id}
                 style={{ animationDelay: `${60 + i * 40}ms` }}
-                className="rounded-2xl bg-white/80 dark:bg-zinc-900/70 backdrop-blur border border-zinc-200/70 dark:border-zinc-800/70 p-4 flex items-center justify-between gap-4 animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)_both]"
+                className="rounded-2xl bg-white/80 dark:bg-[#1a112c]/75 backdrop-blur border border-zinc-200/70 dark:border-purple-900/40 p-4 flex items-center justify-between gap-4 animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)_both]"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <MilkGlass size="sm" />
                   <div className="min-w-0">
-                    <div className="font-semibold truncate">{item.product.name}</div>
-                    <div className="text-sm text-zinc-500">
+                    <div className="font-semibold truncate dark:text-purple-100">{item.product.name}</div>
+                    <div className="text-sm text-zinc-500 dark:text-purple-300/60">
                       {item.product.unitSize} {item.product.unit} ·{" "}
                       {formatPrice(item.product.pricePerUnit)} each
                     </div>
@@ -91,7 +91,7 @@ export default async function CartPage({
                         −
                       </button>
                     </form>
-                    <span className="w-6 text-center font-medium">{item.quantity}</span>
+                    <span className="w-6 text-center font-medium dark:text-purple-100">{item.quantity}</span>
                     <form action={changeCartQuantity}>
                       <input type="hidden" name="cartItemId" value={item.id} />
                       <input type="hidden" name="delta" value="1" />
@@ -100,7 +100,7 @@ export default async function CartPage({
                       </button>
                     </form>
                   </div>
-                  <span className="w-20 text-right font-semibold">
+                  <span className="w-20 text-right font-semibold dark:text-purple-100">
                     {formatPrice(item.product.pricePerUnit * item.quantity)}
                   </span>
                   <form action={removeCartItem}>
@@ -119,23 +119,23 @@ export default async function CartPage({
 
           <section
             style={{ animationDelay: "160ms" }}
-            className="rounded-2xl bg-white/80 dark:bg-zinc-900/70 backdrop-blur border border-zinc-200/70 dark:border-zinc-800/70 p-6 shadow-sm space-y-4 animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)_both]"
+            className="rounded-2xl bg-white/80 dark:bg-[#1a112c]/75 backdrop-blur border border-zinc-200/70 dark:border-purple-900/40 p-6 shadow-sm space-y-4 animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)_both]"
           >
             <div className="flex items-center justify-between">
-              <span className="text-zinc-600 dark:text-zinc-400">Total</span>
-              <span className="text-2xl font-semibold tracking-tight">
+              <span className="text-zinc-600 dark:text-purple-200/70">Total</span>
+              <span className="text-2xl font-semibold tracking-tight dark:text-purple-50">
                 {formatPrice(total)}
               </span>
             </div>
-            <div className="text-sm text-zinc-500">
+            <div className="text-sm text-zinc-500 dark:text-purple-300/60">
               {user?.address ? (
                 <>
-                  Delivering to: <span className="text-zinc-700 dark:text-zinc-300">{user.address}</span>
+                  Delivering to: <span className="text-zinc-700 dark:text-purple-200">{user.address}</span>
                 </>
               ) : (
                 <>
                   No delivery address yet —{" "}
-                  <Link href="/dashboard" className="underline text-sky-700 dark:text-sky-400">
+                  <Link href="/dashboard" className="underline text-sky-700 dark:text-purple-400">
                     add one
                   </Link>
                 </>
@@ -146,7 +146,7 @@ export default async function CartPage({
                 Place order · {formatPrice(total)}
               </SubmitButton>
             </form>
-            <p className="text-xs text-zinc-400 text-center">
+            <p className="text-xs text-zinc-400 dark:text-purple-300/40 text-center">
               Demo checkout — no real payment is charged.
             </p>
           </section>

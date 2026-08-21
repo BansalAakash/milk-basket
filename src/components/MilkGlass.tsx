@@ -47,7 +47,7 @@ export function MilkGlass({ size = "lg" }: { size?: Size }) {
   const v = VARIANTS[size];
   return (
     <div
-      className={`group/glass relative overflow-hidden bg-gradient-to-br from-sky-50 dark:from-sky-950 to-zinc-100 dark:to-zinc-800 flex items-center justify-center ${v.box}`}
+      className={`group/glass relative overflow-hidden bg-gradient-to-br from-sky-50 dark:from-purple-950/80 to-zinc-100 dark:to-[#1a102d] flex items-center justify-center ${v.box}`}
     >
       {/* The glass — tips over instantly on hover; on hover-out it waits for
           the milk to drain (delay-200) before righting itself */}
@@ -63,13 +63,13 @@ export function MilkGlass({ size = "lg" }: { size?: Size }) {
           hover-out the milk vanishes fast (150ms) while the glass is still tilted. */}
       <span
         aria-hidden
-        className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 origin-top scale-y-0 rounded-full bg-white dark:bg-zinc-100 shadow-[0_0_3px_rgba(125,211,252,0.7)] opacity-0 transition-all duration-150 ease-in delay-0 group-hover/glass:duration-300 group-hover/glass:scale-y-100 group-hover/glass:opacity-90 group-hover/glass:delay-200 ${v.stream}`}
+        className={`pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 origin-top scale-y-0 rounded-full bg-white dark:bg-purple-100 shadow-[0_0_3px_rgba(125,211,252,0.7)] dark:shadow-[0_0_3px_rgba(192,132,252,0.7)] opacity-0 transition-all duration-150 ease-in delay-0 group-hover/glass:duration-300 group-hover/glass:scale-y-100 group-hover/glass:opacity-90 group-hover/glass:delay-200 ${v.stream}`}
       />
 
       {/* Puddle — pools up where the stream lands */}
       <span
         aria-hidden
-        className={`pointer-events-none absolute left-1/2 -translate-x-1/2 w-0 rounded-[50%] bg-white/90 dark:bg-zinc-200/85 shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all duration-150 ease-out delay-0 group-hover/glass:duration-300 group-hover/glass:delay-[400ms] ${v.puddle}`}
+        className={`pointer-events-none absolute left-1/2 -translate-x-1/2 w-0 rounded-[50%] bg-white/90 dark:bg-purple-100/90 shadow-[0_0_6px_rgba(255,255,255,0.6)] transition-all duration-150 ease-out delay-0 group-hover/glass:duration-300 group-hover/glass:delay-[400ms] ${v.puddle}`}
       />
 
       {/* Splash droplets — flick out of the puddle while pouring */}
@@ -77,8 +77,8 @@ export function MilkGlass({ size = "lg" }: { size?: Size }) {
         aria-hidden
         className={`pointer-events-none absolute opacity-0 transition-opacity duration-150 delay-0 group-hover/glass:duration-300 group-hover/glass:opacity-100 group-hover/glass:delay-[650ms] ${v.splash}`}
       >
-        <span className="absolute bottom-0 left-0 h-1 w-1 rounded-full bg-white dark:bg-zinc-100 animate-milk-splash-l" />
-        <span className="absolute bottom-0 left-0 h-1 w-1 rounded-full bg-white dark:bg-zinc-100 animate-milk-splash-r" />
+        <span className="absolute bottom-0 left-0 h-1 w-1 rounded-full bg-white dark:bg-purple-100 animate-milk-splash-l" />
+        <span className="absolute bottom-0 left-0 h-1 w-1 rounded-full bg-white dark:bg-purple-100 animate-milk-splash-r" />
       </span>
 
       {/* Soft sheen on hover */}

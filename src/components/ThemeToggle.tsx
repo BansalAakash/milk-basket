@@ -42,10 +42,10 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle dark mode"
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="relative inline-flex h-8 w-14 items-center rounded-full border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 hover:border-sky-400 px-1"
+      className="relative inline-flex h-8 w-14 items-center rounded-full border border-zinc-300 dark:border-purple-800/80 bg-zinc-100 dark:bg-purple-950/60 hover:border-sky-400 dark:hover:border-purple-400 px-1"
     >
       <span
-        className={`inline-flex h-6 w-6 items-center justify-center rounded-full bg-white dark:bg-zinc-900 shadow text-xs transform transition-transform duration-300 ${
+        className={`inline-flex h-6 w-6 items-center justify-center rounded-full bg-white dark:bg-[#201538] shadow text-xs transform transition-transform duration-300 ${
           isDark ? "translate-x-6" : "translate-x-0"
         }`}
       >

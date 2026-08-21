@@ -29,10 +29,10 @@ export default async function SubscriptionPage({
       <header className="flex items-center gap-4 animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)]">
         <MilkGlass size="md" />
         <div>
-          <h1 className="text-2xl font-semibold">
+          <h1 className="text-2xl font-semibold dark:text-purple-100">
             {sub.product.name} × {sub.quantity}
           </h1>
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-zinc-600 dark:text-purple-200/70">
             {formatPrice(sub.product.pricePerUnit * sub.quantity)} per day
           </p>
         </div>
@@ -40,11 +40,11 @@ export default async function SubscriptionPage({
 
       <section
         style={{ animationDelay: "80ms" }}
-        className="rounded-2xl bg-white/80 dark:bg-zinc-900/70 backdrop-blur border border-zinc-200/70 dark:border-zinc-800/70 p-6 shadow-sm animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)_both]"
+        className="rounded-2xl bg-white/80 dark:bg-[#1a112c]/75 backdrop-blur border border-zinc-200/70 dark:border-purple-900/40 p-6 shadow-sm animate-[slide-up_0.5s_cubic-bezier(0.22,1,0.36,1)_both]"
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-semibold">Skip dates</h2>
-          <span className="text-sm text-zinc-500">
+          <h2 className="font-semibold dark:text-purple-100">Skip dates</h2>
+          <span className="text-sm text-zinc-500 dark:text-purple-300/60">
             Next 30 days · tap to toggle
           </span>
         </div>
